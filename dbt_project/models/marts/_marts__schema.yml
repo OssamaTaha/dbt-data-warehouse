@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Order fact table — grain: one row per order line"
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_key
+        tests: [not_null, relationships: {to: ref('dim_customers'), field: customer_key}]
+      - name: product_key
+        tests: [not_null, relationships: {to: ref('dim_products'), field: product_key}]
+      - name: date_key
+        tests: [not_null, relationships: {to: ref('dim_dates'), field: date_key}]
+
+  - name: fct_daily_sales
+    description: "Daily sales aggregates — grain: one row per day per region"
+    columns:
+      - name: date_key
+        tests: [not_null]
+      - name: region_key
+        tests: [not_null]
+
+  - name: dim_customers
+    description: "Customer dimension with SCD Type 2 tracking"
+    columns:
+      - name: customer_key
+        tests: [unique, not_null]
+
+  - name: dim_products
+    description: "Product dimension"
+    columns:
+      - name: product_key
+        tests: [unique, not_null]
+
+  - name: dim_dates
+    description: "Generated date dimension"
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+
+  - name: dim_regions
+    description: "Region dimension"
+    columns:
+      - name: region_key
+        tests: [unique, not_null]

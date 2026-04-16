@@ -1,0 +1,13 @@
+warehouse:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', 'localhost') }}"
+      port: "{{ env_var('DBT_PORT', 5434) | as_number }}"
+      user: "{{ env_var('DBT_USER', 'dbt_user') }}"
+      pass: "{{ env_var('DBT_PASS', 'dbt_pass') }}"
+      dbname: "{{ env_var('DBT_DB', 'warehouse') }}"
+      schema: public
+      threads: 4
+      keepalives_idle: 0

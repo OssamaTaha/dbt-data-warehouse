@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw source data loaded from CSV files"
+    database: warehouse
+    schema: raw
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 48, period: hour}
+    loaded_at_field: created_at
+    tables:
+      - name: orders
+        description: "Raw order transactions"
+        columns:
+          - name: order_id
+            tests: [unique, not_null]
+      - name: products
+        description: "Raw product catalog"
+        columns:
+          - name: product_id
+            tests: [unique, not_null]
+      - name: customers
+        description: "Raw customer records"
+        columns:
+          - name: customer_id
+            tests: [unique, not_null]
+      - name: exchange_rates
+        description: "Daily exchange rates"

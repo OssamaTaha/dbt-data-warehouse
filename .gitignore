@@ -1,0 +1,9 @@
+__pycache__
+*.pyc
+*.db
+.streamlit/
+*.log
+.env
+dbt_packages/
+target/
+logs/

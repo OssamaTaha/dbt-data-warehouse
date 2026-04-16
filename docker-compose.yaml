@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    hostname: postgres
+    environment:
+      POSTGRES_USER: dbt_user
+      POSTGRES_PASSWORD: dbt_pass
+      POSTGRES_DB: warehouse
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./sql/init_raw.sql:/docker-entrypoint-initdb.d/01_init_raw.sql
+      - ./sql/init_warehouse.sql:/docker-entrypoint-initdb.d/02_init_warehouse.sql
+      - postgres-dbt-volume:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "dbt_user"]
+      interval: 10s
+      retries: 5
+
+volumes:
+  postgres-dbt-volume:
